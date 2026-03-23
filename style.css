@@ -1,51 +1,59 @@
-
+/* Reset básico: remove margens e paddings padrão e ajusta box model */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Importação de fonte personalizada (Benguiat) */
 @font-face {
   font-family: "Benguiat";
   src: url(fontes/Benguiat\ Bold.ttf);
 }
 
+/* Evita rolagem horizontal */
 html,
 body {
   overflow-x: hidden !important;
 }
 
+/* Estilo geral do body */
 body {
-  background-color: #0c0102;
-  color: rgba(255, 255, 255, 0.9);
+  background-color: #0c0102; /* fundo escuro */
+  color: rgba(255, 255, 255, 0.9); /* texto branco suave */
   font-family: "Poppins";
 }
 
+/* Estilo padrão de botões */
 button {
   font-family: "Poppins", sans-serif;
-  cursor: pointer;
+  cursor: pointer; /* cursor de clique */
 }
 
+/* Cabeçalho */
 header {
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* separa os elementos */
   padding: 4vw;
-  position: absolute;
-  z-index: 9;
+  position: absolute; /* fica sobre o conteúdo */
+  z-index: 9; /* fica acima de tudo */
 }
 
+/* Seções padrão */
 section {
   width: 100%;
   display: flex;
   padding: 7vw;
 }
 
+/* Título h2 padrão */
 h2 {
   font-size: 40px;
   font-weight: 500;
 }
 
+/* Estilo geral dos botões */
 button {
   background-color: transparent;
   color: white;
@@ -55,28 +63,35 @@ button {
   border: none;
   outline: none;
   padding: 16px 0px;
-  border-bottom: 1px solid white;
+  border-bottom: 1px solid white; /* linha inferior */
 }
 
+/* Fundo com imagem da seção do monstro */
 .bgMonstro {
   background-image: url("imagens/bg-sec2.webp");
   background-position: center;
   background-size: cover;
+  z-index: 2;
+  position: relative;
+  background-color: #0C0102;
 }
 
+/* Remove estilo padrão de listas */
 ul {
   list-style-type: none;
 }
 
+/* Seção HERO */
 .hero {
   background-position: 50% 0%;
   background-size: cover;
-  height: 100vh;
+  height: 100vh; /* ocupa a tela inteira */
   align-items: center;
   justify-content: space-between;
   padding: 0 7vw 7vw 7vw;
   position: relative;
 
+  /* Imagens dentro do hero (parallax) */
   picture{
     width: 100%;
     height: 100%;
@@ -88,17 +103,19 @@ ul {
     img{
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: cover; /* cobre toda área */
       position: absolute;
     }
   }
 
+  /* Colunas esquerda e direita */
   .esquerda,
   .direita {
     width: 30%;
-    z-index: 3;
+    z-index: 3; /* acima das imagens */
   }
 
+  /* Lado esquerdo */
   .esquerda {
     h3 {
       font-size: 24px;
@@ -111,6 +128,7 @@ ul {
     }
   }
 
+  /* Lado direito */
   .direita {
     display: flex;
     flex-direction: column;
@@ -123,6 +141,7 @@ ul {
   }
 }
 
+/* Gradiente escuro sobre o hero */
 .hero:before{
   content: "";
   background: linear-gradient(180deg, rgba(12, 1, 2, 0.00) 0%, #0C0102 100%);
@@ -134,20 +153,25 @@ ul {
   top: 0;
 }
 
+/* Seção de cidades */
 .secaoCidade {
   flex-direction: column;
+  position: relative;
 
+  /* Título + botão */
   .titulo {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
+  /* Cards */
   .cards {
     margin-top: 52px;
     display: flex;
     justify-content: space-between;
 
+    /* Card individual */
     .card {
       background-image: url("imagens/card1.webp");
       width: 32%;
@@ -160,25 +184,30 @@ ul {
       padding: 20px;
     }
 
+    /* Segundo card */
     .card:nth-child(2) {
       background-image: url("imagens/card2.webp");
     }
 
+    /* Terceiro card */
     .card:nth-child(3) {
       background-image: url("imagens/card3.webp");
     }
   }
 }
 
+/* Seção de depoimentos */
 .secaoDepoimentos {
   flex-direction: column;
 
+  /* Logos */
   .logotipos {
     display: flex;
     justify-content: space-between;
     align-items: end;
   }
 
+  /* Depoimentos */
   .depoimentos {
     margin-top: 62px;
     display: flex;
@@ -190,6 +219,7 @@ ul {
   }
 }
 
+/* Seção de agradecimento */
 .secaoObrigado {
   flex-direction: column;
   align-items: center;
@@ -205,6 +235,7 @@ ul {
   }
 }
 
+/* Rodapé */
 footer {
   width: 100%;
   display: flex;
@@ -219,6 +250,7 @@ footer {
     width: 100%;
     padding: 7vw;
 
+    /* Logo do footer */
     .logoFooter {
       width: 30%;
       h3 {
@@ -232,6 +264,7 @@ footer {
       }
     }
 
+    /* Seções do footer */
     .secoesFooter {
       display: flex;
       flex: 1;
@@ -245,6 +278,7 @@ footer {
         margin-bottom: 12px;
       }
 
+      /* Redes sociais */
       .social {
         ul {
           display: flex;
@@ -254,6 +288,7 @@ footer {
     }
   }
 
+  /* Logos finais */
   .logotiposFooter {
     width: 100%;
     display: flex;
@@ -261,6 +296,7 @@ footer {
     padding: 0 4vw;
   }
 
+  /* Texto animado infinito */
   .textoInfinito {
     width: max-content;
     display: flex;
@@ -269,27 +305,30 @@ footer {
       color: rgb(191, 86, 86);
       font-size: 12vw;
       font-family: "Benguiat", sans-serif;
-      mix-blend-mode: color-dodge;
+      mix-blend-mode: color-dodge; /* mistura com fundo */
       animation: textoInfinito 10s linear infinite;
       padding-left: 8vw;
     }
   }
 }
 
+/* Animação do texto infinito */
 @keyframes textoInfinito {
   100% {
     transform: translateX(-100%);
   }
 }
 
-/* MEDIA QUERIES */
+/* MEDIA QUERIES (responsividade) */
 
+/* Ajuste para telas menores */
 @media (max-width: 1500px) {
   .secaoCidade {
     padding: 4vw;
   }
 }
 
+/* Ajuste dos cards */
 @media (max-width: 1400px) {
   .secaoCidade .cards .card {
     flex-direction: column;
@@ -298,10 +337,12 @@ footer {
   }
 }
 
+/* Mobile */
 @media (max-width: 600px) {
   section {
     padding: 4vw;
   }
+
   h2 {
     font-size: 6vw;
   }
@@ -309,6 +350,8 @@ footer {
   header h2 {
     font-size: 28px;
   }
+
+  /* Hero mobile */
   .hero {
     flex-direction: column;
     padding: 26% 4vw 0;
@@ -339,8 +382,10 @@ footer {
     }
   }
 
+  /* Cidade mobile */
   .secaoCidade {
     margin-top: 80px;
+
     button {
       display: none;
     }
@@ -356,6 +401,7 @@ footer {
     }
   }
 
+  /* Depoimentos mobile */
   .secaoDepoimentos {
     .logotipos {
       img:nth-child(1),
@@ -377,19 +423,24 @@ footer {
     }
   }
 
+  /* Obrigado mobile */
   .secaoObrigado {
     margin: 40px 0px 60px;
+
     h2 {
       text-align: center;
     }
+
     ul {
       width: max-content;
       gap: 32px;
     }
   }
 
+  /* Footer mobile */
   footer {
     padding-top: 40px;
+
     .conteudoFooter {
       padding: 4vw;
       flex-direction: column;
@@ -401,6 +452,7 @@ footer {
         h3 {
           text-align: center;
         }
+
         h2 {
           font-size: 12vw;
         }
