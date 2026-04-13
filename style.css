@@ -1,59 +1,50 @@
-/* Reset básico: remove margens e paddings padrão e ajusta box model */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Importação de fonte personalizada (Benguiat) */
 @font-face {
   font-family: "Benguiat";
   src: url(fontes/Benguiat\ Bold.ttf);
 }
 
-/* Evita rolagem horizontal */
 html,
 body {
   overflow-x: hidden !important;
 }
 
-/* Estilo geral do body */
 body {
-  background-color: #0c0102; /* fundo escuro */
-  color: rgba(255, 255, 255, 0.9); /* texto branco suave */
+  background-color: #0c0102;
+  color: rgba(255, 255, 255, 0.9);
   font-family: "Poppins";
 }
 
-/* Estilo padrão de botões */
 button {
   font-family: "Poppins", sans-serif;
-  cursor: pointer; /* cursor de clique */
+  cursor: pointer;
 }
 
-/* Cabeçalho */
 header {
   width: 100%;
   display: flex;
-  justify-content: space-between; /* separa os elementos */
+  justify-content: space-between;
   padding: 4vw;
-  position: absolute; /* fica sobre o conteúdo */
-  z-index: 9; /* fica acima de tudo */
+  position: absolute;
+  z-index: 9;
 }
 
-/* Seções padrão */
 section {
   width: 100%;
   display: flex;
   padding: 7vw;
 }
 
-/* Título h2 padrão */
 h2 {
   font-size: 40px;
   font-weight: 500;
 }
 
-/* Estilo geral dos botões */
 button {
   background-color: transparent;
   color: white;
@@ -63,36 +54,76 @@ button {
   border: none;
   outline: none;
   padding: 16px 0px;
-  border-bottom: 1px solid white; /* linha inferior */
+  border-bottom: 1px solid white;
 }
 
-/* Fundo com imagem da seção do monstro */
+#preloader {
+
+  width: 100%;
+  height: 100vh;
+  background-color: #0C0102;
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  svg {
+
+    width: 40vw;
+    height: auto;
+
+     path{
+      
+      fill: rgba(168,19,19,0.364);
+      stroke: rgb(168,19,19);
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+
+     }
+
+
+
+
+  }
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
 .bgMonstro {
   background-image: url("imagens/bg-sec2.webp");
   background-position: center;
   background-size: cover;
   z-index: 2;
   position: relative;
-  background-color: #0C0102;
+  background-color: #0c0102;
 }
 
-/* Remove estilo padrão de listas */
 ul {
   list-style-type: none;
 }
 
-/* Seção HERO */
 .hero {
   background-position: 50% 0%;
   background-size: cover;
-  height: 100vh; /* ocupa a tela inteira */
+  height: 100vh;
   align-items: center;
   justify-content: space-between;
   padding: 0 7vw 7vw 7vw;
   position: relative;
 
-  /* Imagens dentro do hero (parallax) */
-  picture{
+  picture {
     width: 100%;
     height: 100%;
     position: absolute;
@@ -100,39 +131,38 @@ ul {
     left: 0;
     top: 0;
 
-    img{
+    img {
       width: 100%;
       height: 100%;
-      object-fit: cover; /* cobre toda área */
+      object-fit: cover;
       position: absolute;
     }
   }
 
-  /* Colunas esquerda e direita */
   .esquerda,
   .direita {
     width: 30%;
-    z-index: 3; /* acima das imagens */
+    z-index: 3;
   }
 
-  /* Lado esquerdo */
   .esquerda {
     h3 {
       font-size: 24px;
       font-weight: 500;
       letter-spacing: 4px;
     }
+
     h1 {
       font-size: 3.7vw;
       font-family: "Benguiat";
     }
   }
 
-  /* Lado direito */
   .direita {
     display: flex;
     flex-direction: column;
     align-items: end;
+
     p {
       font-size: 2vw;
       margin-bottom: 32px;
@@ -141,8 +171,7 @@ ul {
   }
 }
 
-/* Gradiente escuro sobre o hero */
-.hero:before{
+.hero:before {
   content: "";
   background: linear-gradient(180deg, rgba(12, 1, 2, 0.00) 0%, #0C0102 100%);
   width: 100%;
@@ -153,25 +182,21 @@ ul {
   top: 0;
 }
 
-/* Seção de cidades */
 .secaoCidade {
   flex-direction: column;
   position: relative;
 
-  /* Título + botão */
   .titulo {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
-  /* Cards */
   .cards {
     margin-top: 52px;
     display: flex;
     justify-content: space-between;
 
-    /* Card individual */
     .card {
       background-image: url("imagens/card1.webp");
       width: 32%;
@@ -184,30 +209,25 @@ ul {
       padding: 20px;
     }
 
-    /* Segundo card */
     .card:nth-child(2) {
       background-image: url("imagens/card2.webp");
     }
 
-    /* Terceiro card */
     .card:nth-child(3) {
       background-image: url("imagens/card3.webp");
     }
   }
 }
 
-/* Seção de depoimentos */
 .secaoDepoimentos {
   flex-direction: column;
 
-  /* Logos */
   .logotipos {
     display: flex;
     justify-content: space-between;
     align-items: end;
   }
 
-  /* Depoimentos */
   .depoimentos {
     margin-top: 62px;
     display: flex;
@@ -219,7 +239,6 @@ ul {
   }
 }
 
-/* Seção de agradecimento */
 .secaoObrigado {
   flex-direction: column;
   align-items: center;
@@ -235,7 +254,6 @@ ul {
   }
 }
 
-/* Rodapé */
 footer {
   width: 100%;
   display: flex;
@@ -250,21 +268,21 @@ footer {
     width: 100%;
     padding: 7vw;
 
-    /* Logo do footer */
     .logoFooter {
       width: 30%;
+
       h3 {
         font-size: 24px;
         font-weight: 500;
         letter-spacing: 4px;
       }
+
       h2 {
         font-size: 3.7vw;
         font-family: "Benguiat";
       }
     }
 
-    /* Seções do footer */
     .secoesFooter {
       display: flex;
       flex: 1;
@@ -278,7 +296,6 @@ footer {
         margin-bottom: 12px;
       }
 
-      /* Redes sociais */
       .social {
         ul {
           display: flex;
@@ -288,7 +305,6 @@ footer {
     }
   }
 
-  /* Logos finais */
   .logotiposFooter {
     width: 100%;
     display: flex;
@@ -296,39 +312,43 @@ footer {
     padding: 0 4vw;
   }
 
-  /* Texto animado infinito */
   .textoInfinito {
     width: max-content;
     display: flex;
 
+
+
     h3 {
-      color: rgb(191, 86, 86);
+      color: rgb(191, 191, 191);
       font-size: 12vw;
       font-family: "Benguiat", sans-serif;
-      mix-blend-mode: color-dodge; /* mistura com fundo */
-      animation: textoInfinito 10s linear infinite;
+      mix-blend-mode: color-dodge;
+      animation: textoInfinito 10s infinite linear;
       padding-left: 8vw;
     }
   }
 }
 
-/* Animação do texto infinito */
+
 @keyframes textoInfinito {
+
   100% {
-    transform: translateX(-100%);
+
+
+    Transform: translateX(-100%)
   }
+
 }
 
-/* MEDIA QUERIES (responsividade) */
 
-/* Ajuste para telas menores */
+/* MEDIA QUERIES */
+
 @media (max-width: 1500px) {
   .secaoCidade {
     padding: 4vw;
   }
 }
 
-/* Ajuste dos cards */
 @media (max-width: 1400px) {
   .secaoCidade .cards .card {
     flex-direction: column;
@@ -337,7 +357,6 @@ footer {
   }
 }
 
-/* Mobile */
 @media (max-width: 600px) {
   section {
     padding: 4vw;
@@ -351,7 +370,6 @@ footer {
     font-size: 28px;
   }
 
-  /* Hero mobile */
   .hero {
     flex-direction: column;
     padding: 26% 4vw 0;
@@ -362,6 +380,7 @@ footer {
     }
 
     .esquerda {
+
       h3,
       h1 {
         text-align: center;
@@ -374,6 +393,7 @@ footer {
 
     .direita {
       align-items: start;
+
       p {
         font-size: 5.5vw;
         text-align: start;
@@ -382,7 +402,6 @@ footer {
     }
   }
 
-  /* Cidade mobile */
   .secaoCidade {
     margin-top: 80px;
 
@@ -401,13 +420,14 @@ footer {
     }
   }
 
-  /* Depoimentos mobile */
   .secaoDepoimentos {
     .logotipos {
+
       img:nth-child(1),
       img:nth-child(3) {
         width: 20%;
       }
+
       img:nth-child(2) {
         width: 40%;
       }
@@ -423,7 +443,6 @@ footer {
     }
   }
 
-  /* Obrigado mobile */
   .secaoObrigado {
     margin: 40px 0px 60px;
 
@@ -437,7 +456,6 @@ footer {
     }
   }
 
-  /* Footer mobile */
   footer {
     padding-top: 40px;
 
@@ -490,7 +508,7 @@ footer {
       margin-top: 40px;
     }
 
-    .textoInfinito h3{
+    .textoInfinito h3 {
       font-size: 20vw;
     }
   }
